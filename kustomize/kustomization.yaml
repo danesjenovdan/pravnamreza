@@ -8,4 +8,4 @@ resources:
 images:
   - name: pravnamreza
     newName: rg.fr-par.scw.cloud/djnd/pravna-mreza.si
-    newTag: 'f0498ab7e359a6e9a3494ef7cb83efcdab6dcd32'
+    newTag: '616bb38dc8927c9457c29c28157778e50170db06'
