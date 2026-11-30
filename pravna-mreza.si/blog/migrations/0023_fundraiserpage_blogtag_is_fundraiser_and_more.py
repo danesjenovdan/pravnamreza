@@ -8,42 +8,103 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('blog', '0022_newsletterarchivepage'),
-        ('wagtailcore', '0098_apitoken'),
-        ('wagtailimages', '0027_image_description'),
+        ("blog", "0022_newsletterarchivepage"),
+        ("wagtailcore", "0098_apitoken"),
+        ("wagtailimages", "0027_image_description"),
     ]
 
     operations = [
         migrations.CreateModel(
-            name='FundraiserPage',
+            name="FundraiserPage",
             fields=[
-                ('blogpage_ptr', models.OneToOneField(auto_created=True, on_delete=django.db.models.deletion.CASCADE, parent_link=True, primary_key=True, serialize=False, to='blog.blogpage')),
-                ('is_active_fundraiser', models.BooleanField(default=True, verbose_name='Aktivno zbiranje sredstev')),
-                ('fundraiser_slug', models.CharField(blank=True, max_length=255, null=True, verbose_name="Oznaka za donacije na 'podpri' strani, ki se uporabi za embed donacij")),
+                (
+                    "blogpage_ptr",
+                    models.OneToOneField(
+                        auto_created=True,
+                        on_delete=django.db.models.deletion.CASCADE,
+                        parent_link=True,
+                        primary_key=True,
+                        serialize=False,
+                        to="blog.blogpage",
+                    ),
+                ),
+                (
+                    "is_active_fundraiser",
+                    models.BooleanField(
+                        default=True, verbose_name="Aktivno zbiranje sredstev"
+                    ),
+                ),
+                (
+                    "fundraiser_slug",
+                    models.CharField(
+                        blank=True,
+                        max_length=255,
+                        null=True,
+                        verbose_name="Oznaka za donacije na 'podpri' strani, ki se uporabi za embed donacij",
+                    ),
+                ),
             ],
             options={
-                'verbose_name': 'Zbiranje sredstev',
-                'verbose_name_plural': 'Zbiranja sredstev',
+                "verbose_name": "Zbiranje sredstev",
+                "verbose_name_plural": "Zbiranja sredstev",
             },
-            bases=('blog.blogpage',),
+            bases=("blog.blogpage",),
         ),
         migrations.AddField(
-            model_name='blogtag',
-            name='is_fundraiser',
-            field=models.BooleanField(default=False, verbose_name='Je zbiranje sredstev'),
+            model_name="blogtag",
+            name="is_fundraiser",
+            field=models.BooleanField(
+                default=False, verbose_name="Je zbiranje sredstev"
+            ),
         ),
         migrations.CreateModel(
-            name='FundraiserArchivePage',
+            name="FundraiserArchivePage",
             fields=[
-                ('page_ptr', models.OneToOneField(auto_created=True, on_delete=django.db.models.deletion.CASCADE, parent_link=True, primary_key=True, serialize=False, to=settings.WAGTAIL_PAGE_MODEL)),
-                ('active_title', models.CharField(blank=True, max_length=255, null=True, verbose_name='Naslov aktualnih zbiranj')),
-                ('archived_title', models.CharField(blank=True, max_length=255, null=True, verbose_name='Naslov arhiviranih zbiranj')),
-                ('headline_image', models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.SET_NULL, related_name='+', to='wagtailimages.image', verbose_name='Slika na naslovnici')),
+                (
+                    "page_ptr",
+                    models.OneToOneField(
+                        auto_created=True,
+                        on_delete=django.db.models.deletion.CASCADE,
+                        parent_link=True,
+                        primary_key=True,
+                        serialize=False,
+                        to=settings.WAGTAIL_PAGE_MODEL,
+                    ),
+                ),
+                (
+                    "active_title",
+                    models.CharField(
+                        blank=True,
+                        max_length=255,
+                        null=True,
+                        verbose_name="Naslov aktualnih zbiranj",
+                    ),
+                ),
+                (
+                    "archived_title",
+                    models.CharField(
+                        blank=True,
+                        max_length=255,
+                        null=True,
+                        verbose_name="Naslov arhiviranih zbiranj",
+                    ),
+                ),
+                (
+                    "headline_image",
+                    models.ForeignKey(
+                        blank=True,
+                        null=True,
+                        on_delete=django.db.models.deletion.SET_NULL,
+                        related_name="+",
+                        to="wagtailimages.image",
+                        verbose_name="Slika na naslovnici",
+                    ),
+                ),
             ],
             options={
-                'verbose_name': 'Seznam zbiranja sredstev',
-                'verbose_name_plural': 'Seznami zbiranja sredstev',
+                "verbose_name": "Seznam zbiranja sredstev",
+                "verbose_name_plural": "Seznami zbiranja sredstev",
             },
-            bases=('wagtailcore.page',),
+            bases=("wagtailcore.page",),
         ),
     ]
